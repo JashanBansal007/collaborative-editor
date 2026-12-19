@@ -1,0 +1,15 @@
+{
+  "name": "collaborative-editor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Real-time collaborative rich-text editor: Yjs CRDT over websockets, presence, Postgres persistence and version history.",
+  "scripts": {
+    "install:all": "npm --prefix server install --no-audit --no-fund && npm --prefix web install --no-audit --no-fund",
+    "build": "npm --prefix server run build && npm --prefix web run build",
+    "start": "node server/dist/index.js",
+    "dev:server": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "test": "npm --prefix server test"
+  },
+  "engines": { "node": ">=20" }
+}

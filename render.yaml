@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: collaborative-editor
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    envVars:
+      - key: STATIC_DIR
+        value: web/out
+      - key: NODE_VERSION
+        value: 22.11.0
