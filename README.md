@@ -5,7 +5,11 @@ tab, type, and both cursors move. Edits made while the network is down merge whe
 comes back instead of one side winning. Every edit is durable in Postgres, and any
 earlier version can be restored.
 
-Live demo: _(link goes here once deployed)_
+Live demo: **https://collaborative-editor-t5xg.onrender.com** — open the same document link in a
+second tab and both cursors appear. It runs on a free instance, so the first load after a quiet
+period takes about half a minute to wake.
+
+![Two tabs in the same document: both people listed, and the second client's cursor mid-line](docs/two-clients.png)
 
 ## Why this project
 
@@ -138,6 +142,9 @@ so a failure means the server is wrong, not that a client library changed.
   they rebuild. Correct, but not gentle.
 - **Free hosting sleeps.** The demo instance spins down when idle and takes about
   half a minute to wake.
+- **The demo's database is inside the process.** On the free instance Postgres runs
+  in-process with no disk that survives a restart, so a redeploy starts empty. Set
+  `DATABASE_URL` to a real Postgres and the same code persists properly.
 
 ## Layout
 
